@@ -1,0 +1,12 @@
+# Linha de base: runner hospedado do GitHub (consome a franquia de 2.000 min). Só manual; carga sintética.
+name: poc-github
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  carga:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: { EXECUTOR_NAME: github-hosted-ubuntu-24.04 }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash poc/run_all.sh

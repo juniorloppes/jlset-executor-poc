@@ -1,0 +1,15 @@
+version: 2.1
+# Carga SINTÉTICA (sem dados reais nem código privado) para medir o executor. Executor Docker médio: 2 vCPU / 4 GB.
+jobs:
+  carga:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.64.1-noble
+    resource_class: medium
+    environment:
+      EXECUTOR_NAME: circleci-docker-medium
+    steps:
+      - checkout
+      - run: bash poc/run_all.sh
+workflows:
+  poc:
+    jobs: [carga]

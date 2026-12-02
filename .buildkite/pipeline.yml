@@ -1,0 +1,8 @@
+# Carga SINTÉTICA (sem dados reais nem código privado) para medir o executor hospedado do Buildkite (linux-small: 2 vCPU / 4 GB).
+steps:
+  - label: ":microscope: carga sintética"
+    command: "bash poc/run_all.sh"
+    agents:
+      queue: linux-small
+    env:
+      EXECUTOR_NAME: buildkite-hosted-linux-small

@@ -12,4 +12,8 @@ jobs:
       - run: bash poc/run_all.sh
 workflows:
   poc:
-    jobs: [carga]
+    jobs:
+      - carga:
+          filters:
+            tags:
+              only: /.*/
